@@ -185,3 +185,28 @@ Deferred, with reasons:
 - **Journal/WAL persistence (append-only journal + snapshot): C++** — save/
   load serializes whole-store `.npz` in `mk_npz.cpp`; crash-atomic journaling
   has to live in the native store, not in a Python wrapper, to be trustworthy.
+
+## Milestone 2 (Dec 23, 2026): embed seat + live-LLM extraction
+
+- Embed seat: `make_embed_store()` in fork/memkernel_fork/service.py wires the
+  box's Qwen3-Embedding-0.6B seat through MemKernel's openai_api retrieval
+  backend (capacity_kb / embed_dim parameters match the shipped config shape).
+  Recall probe (fork/memkernel_fork/probe_recall.py; 24-item corpus with
+  near-neighbor distractors, 10 gold queries) against a private embed server
+  on the box: embed seat hit@8 9/10, mean gold rank 1.78, vs the shipped
+  cpu_hash baseline 10/10 at mean rank 2.0. Integration works; at toy scale
+  the embedder does not beat the hash baseline on hit rate but ranks gold
+  items better. One embed miss: the GPU/VRAM question (gold: the 1070 Ti
+  item).
+- Live-LLM extraction: PerTurnFlushSession driven by the shipped
+  OpenAICompatibleClient against a local Ornith-1.5-9B server, fixed 6-turn
+  conversation carrying 14 ground-truth facts. Scripted baseline arm: recall
+  1.0 (14/14), precision 0.556 (stores all 18 scripted items), parse_ok all,
+  0 fabricated rejected, 0 lock blocked. Live arm: recall 0.9286 (13/14;
+  missed "never use em dashes", a style rule the model treated as an
+  instruction, not a fact), precision 0.875 (8 items stored), parse_ok all,
+  0 fabricated rejected, 0 lock blocked. Recorded on the box as
+  cfg=phase2-item20-m2-extraction in ~/logs/battery/results.jsonl.
+- Tests: fork suite 11/11 on VM and box; shipped suite baseline unchanged
+  (67 passed / 3 failed / 3 skipped, tests copied out of tree, run against
+  the wheel, same method as milestone 1).

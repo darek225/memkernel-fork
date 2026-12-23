@@ -57,6 +57,26 @@ def make_cpu_store(capacity_kb: int = 128) -> MemKernelStore:
     return MemKernelStore(tok, emb, rr, config=StoreConfig(capacity_kb=int(capacity_kb)))
 
 
+def make_embed_store(base_url: str, model: str = "Qwen3-Embedding-0.6B-Q8_0",
+                     capacity_kb: int = 128, embed_dim: int = 128) -> MemKernelStore:
+    """Store backed by an OpenAI-compatible embeddings seat (milestone 2).
+
+    ``base_url`` is the seat's API root (e.g. ``http://127.0.0.1:19095/v1``
+    for a llama-server running the Qwen3-Embedding GGUF with ``--embedding`` -
+    the aibox embed seat). Upstream's ``openai_api`` retrieval stack pairs the
+    seat embedder (vectors truncated + renormalized to the kernel's
+    ``embed_dim`` layout) with a CharTokenizer and the lexical reranker; the
+    kernel store itself is unchanged, so every milestone-1 behavior (per-turn
+    flush, precedence lock, MCP surface) carries over by construction.
+    """
+    tok, emb, rr = build_retrieval_stack(
+        RetrievalConfig(backend="openai_api", embed_api_base_url=base_url,
+                        embed_api_model=model, embed_dim=int(embed_dim),
+                        rerank_enabled=True), lazy=True
+    )
+    return MemKernelStore(tok, emb, rr, config=StoreConfig(capacity_kb=int(capacity_kb)))
+
+
 def _words(text: str) -> set[str]:
     return {w for w in re.split(r"[^a-z0-9]+", C.norm_key(text)) if len(w) >= 3}
 
