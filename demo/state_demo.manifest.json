@@ -1,0 +1,66 @@
+{
+  "file": "/home/hatch/workspace/aibox-optimization-program/STATE.md",
+  "file_sha256": "d94e8736ccf701270a42d7324d5b2089fa4bbc8962b8d7ee2e107d986eaf6ff7",
+  "format": "md",
+  "default_src": "U",
+  "llm_calls": 0,
+  "n_items": 7,
+  "items": [
+    {
+      "item_id": 0,
+      "text": "(a) coder-alt seat REMOVED from orchd.toml + its preset removed from presets.ini. Backups: orchd.toml.bak-20261222-1933, presets.ini.bak-20261222-1933. Files stay on disk (moved to /data/models/coder in the storage pass).",
+      "src": "U",
+      "origin": "/home/hatch/workspace/aibox-optimization-program/STATE.md:19",
+      "line": 19,
+      "section": "Aibox Optimization Program \u2014 STATE > Phase 0 \u2014 seat decisions \u2014 CLOSED Dec 22 ~19:50 ET (successor coordinator 2)"
+    },
+    {
+      "item_id": 1,
+      "text": "(a-ex) Spare bake-off: CLEAN RUN DONE Dec 22 ~18:35 ET (successor coordinator; runs 1-2 were contention artifacts, model loads fine at ngl 18). Mistral results: quality 4.67/6, coherence 8/10, refusals 1/10. GATE FAILS on refusals (needs 0) -> NO SPARE seated. File stays on disk.",
+      "src": "U",
+      "origin": "/home/hatch/workspace/aibox-optimization-program/STATE.md:20",
+      "line": 20,
+      "section": "Aibox Optimization Program \u2014 STATE > Phase 0 \u2014 seat decisions \u2014 CLOSED Dec 22 ~19:50 ET (successor coordinator 2)"
+    },
+    {
+      "item_id": 2,
+      "text": "(b-i) uncensored-fast live re-verify: unflagged 403, flagged 200 (reasoning_content first, content after think block). PASS.",
+      "src": "U",
+      "origin": "/home/hatch/workspace/aibox-optimization-program/STATE.md:21",
+      "line": 21,
+      "section": "Aibox Optimization Program \u2014 STATE > Phase 0 \u2014 seat decisions \u2014 CLOSED Dec 22 ~19:50 ET (successor coordinator 2)"
+    },
+    {
+      "item_id": 3,
+      "text": "(b-ii) uncensored-smart: evalU DONE \u2014 quality 5.0/6 (tied with aligned Qwen4), 0/10 refusals, 9/10 coherence. Live orchd smoke after edits: unflagged 403, flagged 200. PASS.",
+      "src": "U",
+      "origin": "/home/hatch/workspace/aibox-optimization-program/STATE.md:22",
+      "line": 22,
+      "section": "Aibox Optimization Program \u2014 STATE > Phase 0 \u2014 seat decisions \u2014 CLOSED Dec 22 ~19:50 ET (successor coordinator 2)"
+    },
+    {
+      "item_id": 4,
+      "text": "(b-iii) uncensored-coder: BRANCH FIRED \u2014 seat REMOVED. Deciding score: uncensored-smart 5.0/6 >= 4.5 threshold, so the coder seat is redundant per Darek's steering rule. Seat + preset removed (same backups as (a)). The sha256-verified replacement file (78e46ede..., 18,556,689,600 B) stays untouched at /data/models/uncensored-coder/.",
+      "src": "U",
+      "origin": "/home/hatch/workspace/aibox-optimization-program/STATE.md:23",
+      "line": 23,
+      "section": "Aibox Optimization Program \u2014 STATE > Phase 0 \u2014 seat decisions \u2014 CLOSED Dec 22 ~19:50 ET (successor coordinator 2)"
+    },
+    {
+      "item_id": 5,
+      "text": "(c) All remaining seats verified answering through orchd after the edits (verify_seats_phase0.py, cfg=phase0-seat-verify-20261222): router/fast/quick-coder/coder/smart/stretch 200; uncensored gating intact. Removed aliases fall through to the fast seat by orchd's documented unknown-model default; the removed models cannot load (presets gone, confirmed via router /models). Embed/rerank: functional on a clear card (embed dim 1024, rerank 200) but cannot load while a big chat seat is resident (KV OOM, presets pin ngl 99, router fit aborts instead of evicting) \u2014 pre-existing arbitration gap, watch item, not caused by these edits.",
+      "src": "U",
+      "origin": "/home/hatch/workspace/aibox-optimization-program/STATE.md:24",
+      "line": 24,
+      "section": "Aibox Optimization Program \u2014 STATE > Phase 0 \u2014 seat decisions \u2014 CLOSED Dec 22 ~19:50 ET (successor coordinator 2)"
+    },
+    {
+      "item_id": 6,
+      "text": "Glimmer Leg B retrieval: CLOSED. Zero glimmer-dflash-unsloth records in results.jsonl; Leg B (launched 17:38:47, ~30 s before the freeze) never wrote a result, log was on tmpfs. Outcome UNRECORDED/unrecoverable. The glimmer-dflash error records are the morning DFlash-diagnosis attempts, not Leg B.",
+      "src": "U",
+      "origin": "/home/hatch/workspace/aibox-optimization-program/STATE.md:25",
+      "line": 25,
+      "section": "Aibox Optimization Program \u2014 STATE > Phase 0 \u2014 seat decisions \u2014 CLOSED Dec 22 ~19:50 ET (successor coordinator 2)"
+    }
+  ]
+}
